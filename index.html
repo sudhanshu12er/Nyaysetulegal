@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyaySetu | Legal Knowledge, Evolution &amp; Citizen Awareness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --t-lightest: #EEF2FF;
+      --t-mid: #E0E7FF;
+      --t-soft: #C7D2FE;
+      --s-base: #4F46E5;
+      --s-dark: #3730A3;
+      --s-deep: #1E1B4B;
+      --s-rgb: 79, 70, 229;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--t-lightest);
+      color: #0F172A;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .font-serif-editorial { font-family: 'Playfair Display', serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    .mono-bg-lightest { background-color: var(--t-lightest); }
+    .mono-bg-mid { background-color: var(--t-mid); }
+    .mono-bg-soft { background-color: var(--t-soft); }
+    .mono-border { border-color: var(--t-soft); }
+    .mono-text-deep { color: var(--s-deep); }
+    .mono-text-dark { color: var(--s-dark); }
+    .mono-text-base { color: var(--s-base); }
+
+    .mono-btn-primary {
+      background-color: var(--s-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--s-deep);
+      transition: all 0.2s ease;
+    }
+    .mono-btn-primary:hover {
+      background-color: var(--s-base);
+      transform: translateY(-1px);
+    }
+    .mono-btn-primary:active {
+      background-color: var(--s-deep);
+      transform: translateY(0);
+    }
+
+    .mono-btn-soft {
+      background-color: var(--t-mid);
+      color: var(--s-deep);
+      border: 1px solid var(--t-soft);
+      transition: all 0.2s ease;
+    }
+    .mono-btn-soft:hover { background-color: var(--t-soft); }
+    .mono-btn-soft:active { background-color: var(--s-dark); color: #FFFFFF; }
+
+    .mono-cover-banner {
+      background: linear-gradient(135deg, var(--t-mid) 0%, var(--t-lightest) 60%, #FFFFFF 100%);
+      border: 1px solid var(--t-soft);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--t-soft);
+      box-shadow: 0 10px 30px -10px rgba(var(--s-rgb), 0.12);
+    }
+
+    .legal-term {
+      border-bottom: 2px dotted var(--s-base);
+      background-color: var(--t-mid);
+      color: var(--s-deep);
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: help;
+      position: relative;
+      font-weight: 600;
+    }
+    .legal-term:hover::after {
+      content: attr(data-meaning);
+      position: absolute;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      background-color: var(--s-deep);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+      padding: 8px 10px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 60;
+      pointer-events: none;
+    }
+    body.lawyer-mode .legal-term {
+      border-bottom: none;
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      font-weight: inherit;
+      cursor: text;
+    }
+    body.lawyer-mode .legal-term:hover::after { display: none; }
+
+    .page-view { display: none; animation: fadeSlide 0.28s ease-out; }
+    .page-view.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--t-lightest); }
+    ::-webkit-scrollbar-thumb { background: var(--t-soft); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--s-base); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col citizen-mode">
+
+  <!-- LEFT 3-LINE SIDEBAR DRAWER OVERLAY -->
+  <div id="drawer-backdrop" onclick="closeLeftDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <!-- LEFT 3-LINE SLIDE-OUT DRAWER -->
+  <aside id="left-drawer" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white border-r mono-border shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 mono-bg-mid border-b mono-border flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl mono-btn-primary flex items-center justify-center font-bold shadow">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+        <div>
+          <div class="font-bold text-base mono-text-deep leading-tight">NyaySetu</div>
+          <div class="text-[11px] mono-text-dark font-medium">Legal Helper v4.5</div>
+        </div>
+      </div>
+      <button onclick="closeLeftDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-lg bg-white/80 hover:bg-white mono-text-deep flex items-center justify-center border mono-border">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="p-4 overflow-y-auto flex-1 space-y-5">
+      <div class="p-3 rounded-xl mono-bg-lightest border mono-border">
+        <div class="text-[11px] font-bold uppercase tracking-wider mono-text-dark mb-2">Active Reading Division</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="setDivision('citizen'); closeLeftDrawer();" class="py-2 px-2.5 rounded-lg text-xs font-semibold mono-btn-primary">
+            <i class="fa-solid fa-user-shield mr-1"></i> Citizen
+          </button>
+          <button onclick="setDivision('lawyer'); closeLeftDrawer();" class="py-2 px-2.5 rounded-lg text-xs font-semibold mono-btn-soft">
+            <i class="fa-solid fa-gavel mr-1"></i> Lawyer
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">Research &amp; Law Modules</div>
+        <nav class="space-y-1">
+          <button onclick="selectDropdownSection('home', '3D Knowledge Graph'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-atom w-4 mono-text-base"></i> Home &amp; 3D Constellation
+          </button>
+          <button onclick="selectDropdownSection('briefs', 'Legal Briefs & Verdicts'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-file-contract w-4 mono-text-base"></i> Trending Legal Briefs
+          </button>
+          <button onclick="selectDropdownSection('evolution', 'Chronological Evolution'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-timeline w-4 mono-text-base"></i> Evolution Chains
+          </button>
+          <button onclick="selectDropdownSection('challans', 'Challan & Notice Decoder'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-car-burst w-4 mono-text-base"></i> Challan &amp; Offence Decoder
+          </button>
+          <button onclick="selectDropdownSection('crosswalk', 'IPC ↔ BNS Matrix'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-right-left w-4 mono-text-base"></i> IPC ↔ BNS Crosswalk
+          </button>
+          <button onclick="selectDropdownSection('corpus', 'Benches & Constitution'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-landmark w-4 mono-text-base"></i> Benches &amp; Constitution
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">Platform &amp; Help</div>
+        <nav class="space-y-1">
+          <button onclick="selectDropdownSection('faq', 'FAQs & User Guide'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-circle-question w-4 mono-text-base"></i> FAQs &amp; How It Works
+          </button>
+          <button onclick="selectDropdownSection('architecture', 'System Architecture'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-diagram-project w-4 mono-text-base"></i> System Architecture
+          </button>
+          <button onclick="selectDropdownSection('contact', 'Contact & Legal Aid'); closeLeftDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 flex items-center gap-3 text-slate-700">
+            <i class="fa-solid fa-headset w-4 mono-text-base"></i> Contact &amp; NALSA Legal Aid
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+        <div class="font-bold text-slate-800"><i class="fa-solid fa-address-card mr-1.5 mono-text-base"></i> Project &amp; Legal Aid Desk</div>
+        <p class="text-slate-600"><i class="fa-solid fa-envelope w-4 text-slate-400"></i> research@nyaysetu-legal.in</p>
+        <p class="text-slate-600"><i class="fa-solid fa-phone w-4 text-slate-400"></i> NALSA Helpline: <strong>15100</strong></p>
+        <p class="text-slate-500 text-[11px] pt-1">New Delhi, India • Academic &amp; Civic Legal Tech Prototype</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOP CLEAN HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b mono-border shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openLeftDrawer()" aria-label="Open Navigation Drawer" class="w-10 h-10 rounded-xl mono-btn-soft flex items-center justify-center text-base shadow-2xs cursor-pointer">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <button onclick="selectDropdownSection('home', '3D Knowledge Graph')" class="flex items-center gap-2.5 text-left cursor-pointer">
+          <div class="w-9 h-9 rounded-xl mono-btn-primary flex items-center justify-center text-sm shadow-xs">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <div class="hidden sm:block">
+            <span class="font-extrabold text-lg tracking-tight mono-text-deep block leading-none">NyaySetu</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider mono-text-base">Legal Knowledge Graph</span>
+          </div>
+        </button>
+
+        <div class="relative ml-1 sm:ml-2">
+          <button id="sections-dropdown-btn" onclick="toggleSectionsDropdown(event)" class="px-3.5 py-2 rounded-xl mono-btn-soft text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-compass mono-text-base"></i>
+            <span id="active-section-label">3D Knowledge Graph</span>
+            <i class="fa-solid fa-chevron-down text-[11px] opacity-75"></i>
+          </button>
+
+          <div id="sections-dropdown-menu" class="hidden absolute left-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border mono-border py-2 z-50">
+            <div class="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Core Legal Modules</div>
+            <button onclick="selectDropdownSection('home', '3D Knowledge Graph')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-indigo-50 flex items-center justify-between">
+              <span><i class="fa-solid fa-atom w-5 text-indigo-600"></i> Home &amp; 3D Graph</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-semibold">Indigo</span>
+            </button>
+            <button onclick="selectDropdownSection('briefs', 'Legal Briefs & Verdicts')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-blue-50 flex items-center justify-between">
+              <span><i class="fa-solid fa-file-contract w-5 text-blue-600"></i> Trending Legal Briefs</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">Sapphire</span>
+            </button>
+            <button onclick="selectDropdownSection('evolution', 'Chronological Evolution')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-violet-50 flex items-center justify-between">
+              <span><i class="fa-solid fa-timeline w-5 text-violet-600"></i> Evolution Chains</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold">Violet</span>
+            </button>
+            <button onclick="selectDropdownSection('challans', 'Challan & Notice Decoder')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-emerald-50 flex items-center justify-between">
+              <span><i class="fa-solid fa-car-burst w-5 text-emerald-600"></i> Challan &amp; Notice Decoder</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Emerald</span>
+            </button>
+            <button onclick="selectDropdownSection('crosswalk', 'IPC ↔ BNS Matrix')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-amber-50 flex items-center justify-between">
+              <span><i class="fa-solid fa-right-left w-5 text-amber-600"></i> IPC ↔ BNS Crosswalk</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Amber</span>
+            </button>
+            <button onclick="selectDropdownSection('corpus', 'Benches & Constitution')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center justify-between">
+              <span><i class="fa-solid fa-landmark w-5 text-teal-600"></i> Benches &amp; Constitution</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-semibold">Teal</span>
+            </button>
+            <div class="my-1 border-t border-slate-100"></div>
+            <div class="px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Help &amp; Information</div>
+            <button onclick="selectDropdownSection('faq', 'FAQs & User Guide')" class="w-full text-left px-4 py-2 text-sm hover:bg-cyan-50 flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-question w-5 text-cyan-600"></i> FAQs &amp; User Guide
+            </button>
+            <button onclick="selectDropdownSection('architecture', 'System Architecture')" class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 flex items-center gap-2.5">
+              <i class="fa-solid fa-server w-5 text-slate-600"></i> System Architecture
+            </button>
+            <button onclick="selectDropdownSection('contact', 'Contact & Legal Aid')" class="w-full text-left px-4 py-2 text-sm hover:bg-rose-50 flex items-center gap-2.5">
+              <i class="fa-solid fa-headset w-5 text-rose-600"></i> Contact &amp; Legal Aid
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative flex-1 max-w-md hidden md:block">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input id="global-search" type="text" oninput="handleGlobalSearch(this.value)" onfocus="handleGlobalSearch(this.value)" placeholder="Search cases, BNS, challan sec 185, child marriage..." class="w-full pl-9 pr-4 py-2 rounded-xl text-xs bg-slate-50 border mono-border focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300" />
+        </div>
+        <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border mono-border max-h-80 overflow-y-auto z-50 divide-y divide-slate-100"></div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-xl p-1 mono-bg-mid border mono-border">
+          <button id="pill-citizen" onclick="setDivision('citizen')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold mono-btn-primary cursor-pointer">
+            <i class="fa-solid fa-user-shield sm:mr-1"></i><span class="hidden sm:inline">Citizen</span>
+          </button>
+          <button id="pill-lawyer" onclick="setDivision('lawyer')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer">
+            <i class="fa-solid fa-gavel sm:mr-1"></i><span class="hidden sm:inline">Lawyer</span>
+          </button>
+        </div>
+
+        <button onclick="openWorkspaceModal()" class="px-3 py-2 rounded-xl mono-btn-soft text-xs font-bold flex items-center gap-1.5 cursor-pointer" title="Open Saved Research Pack">
+          <i class="fa-solid fa-folder-open mono-text-base"></i>
+          <span class="hidden lg:inline">Pack</span>
+          <span id="workspace-badge" class="px-1.5 py-0.5 rounded-full text-[10px] mono-btn-primary">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER (ALL 9 PAGES PRESENT) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+
+    <!-- PAGE 1: HOME & 3D KNOWLEDGE GRAPH (INDIGO) -->
+    <section id="page-home" class="page-view active space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6 sm:p-8 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mono-bg-mid mono-text-deep text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Source-Grounded Legal Knowledge Graph • India
+            </div>
+            <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold mono-text-deep leading-tight">
+              From searching for a judgment to <span class="mono-text-base italic">understanding how the law developed.</span>
+            </h1>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              NyaySetu connects Supreme Court rulings, Constitutional Articles, BNS/BNSS transitions, and everyday challan rights inside one dual-division platform built for both <strong>Citizens</strong> and <strong>Legal Researchers</strong>.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="selectDropdownSection('briefs', 'Legal Briefs & Verdicts')" class="px-5 py-3 rounded-xl mono-btn-primary text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+                <i class="fa-solid fa-file-contract mr-2"></i>Explore Legal Briefs
+              </button>
+              <button onclick="selectDropdownSection('evolution', 'Chronological Evolution')" class="px-5 py-3 rounded-xl mono-btn-soft text-xs sm:text-sm font-bold cursor-pointer">
+                <i class="fa-solid fa-timeline mr-2"></i>Trace Law Evolution
+              </button>
+              <button onclick="selectDropdownSection('challans', 'Challan & Notice Decoder')" class="px-5 py-3 rounded-xl mono-btn-soft text-xs sm:text-sm font-bold cursor-pointer">
+                <i class="fa-solid fa-car-burst mr-2"></i>Challan Decoder
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl overflow-hidden border mono-border bg-white/80 shadow-inner h-72 sm:h-80">
+              <canvas id="constellation-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs border mono-border text-[11px] font-semibold mono-text-deep">
+                <i class="fa-solid fa-cube mr-1 mono-text-base"></i> Interactive 3D Legal Constellation (Drag or Click Node)
+              </div>
+              <div id="node-inspector-card" class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-md border mono-border shadow-md flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div id="node-card-type" class="text-[10px] font-bold uppercase tracking-wider mono-text-base">LANDMARK PRECEDENT • 2024 INSC 790</div>
+                  <div id="node-card-title" class="text-xs sm:text-sm font-bold text-slate-900 truncate">Society for Enlightenment &amp; Voluntary Action v. UOI</div>
+                </div>
+                <button id="node-card-btn" onclick="openBriefFromGraph('child-marriage-2024')" class="px-3 py-1.5 rounded-lg mono-btn-primary text-xs font-bold shrink-0 cursor-pointer">
+                  Open Brief →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button onclick="selectDropdownSection('briefs', 'Legal Briefs & Verdicts')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition-all cursor-pointer">
+          <div class="w-10 h-10 rounded-xl mono-bg-mid mono-text-deep flex items-center justify-center mb-3"><i class="fa-solid fa-scale-unbalanced"></i></div>
+          <div class="font-bold text-sm mono-text-deep">Structured Legal Briefs</div>
+          <p class="text-xs text-slate-600 mt-1">Trending cases &amp; challans written in authentic legal format with Citizen tooltips.</p>
+        </button>
+        <button onclick="selectDropdownSection('evolution', 'Chronological Evolution')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition-all cursor-pointer">
+          <div class="w-10 h-10 rounded-xl mono-bg-mid mono-text-deep flex items-center justify-center mb-3"><i class="fa-solid fa-code-branch"></i></div>
+          <div class="font-bold text-sm mono-text-deep">Evolution Chains (1929–2026)</div>
+          <p class="text-xs text-slate-600 mt-1">Multi-decade doctrine timelines showing age limits, amendments &amp; current law.</p>
+        </button>
+        <button onclick="selectDropdownSection('challans', 'Challan & Notice Decoder')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition-all cursor-pointer">
+          <div class="w-10 h-10 rounded-xl mono-bg-mid mono-text-deep flex items-center justify-center mb-3"><i class="fa-solid fa-receipt"></i></div>
+          <div class="font-bold text-sm mono-text-deep">Challan &amp; Notice Decoder</div>
+          <p class="text-xs text-slate-600 mt-1">Check MV Act fines, compounding rules, Virtual Court rights &amp; digital arrest laws.</p>
+        </button>
+        <button onclick="selectDropdownSection('crosswalk', 'IPC ↔ BNS Matrix')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition-all cursor-pointer">
+          <div class="w-10 h-10 rounded-xl mono-bg-mid mono-text-deep flex items-center justify-center mb-3"><i class="fa-solid fa-right-left"></i></div>
+          <div class="font-bold text-sm mono-text-deep">IPC ↔ BNS Crosswalk</div>
+          <p class="text-xs text-slate-600 mt-1">Compare pre-July 2024 criminal sections with BNS, BNSS &amp; BSA equivalents.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: STRUCTURED LEGAL BRIEFS (SAPPHIRE BLUE) -->
+    <section id="page-briefs" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Authentic Legal Format • Dual Comprehension</span>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">Trending Verdicts &amp; Everyday Legal Briefs</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Switch between <strong>Citizen</strong> (hover dotted legal terms for plain meanings) and <strong>Lawyer</strong> (strict doctrinal view) in the top header.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterBriefs('all')" class="px-3.5 py-2 rounded-xl mono-btn-primary text-xs font-bold cursor-pointer">All Briefs</button>
+          <button onclick="filterBriefs('trending')" class="px-3.5 py-2 rounded-xl mono-btn-soft text-xs font-bold cursor-pointer">SC Verdicts</button>
+          <button onclick="filterBriefs('challan')" class="px-3.5 py-2 rounded-xl mono-btn-soft text-xs font-bold cursor-pointer">Challans &amp; Notices</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div id="briefs-list" class="lg:col-span-4 space-y-3"></div>
+        <div id="brief-reader" class="lg:col-span-8 glass-card rounded-3xl p-6"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CHRONOLOGICAL EVOLUTION CHAINS (IMPERIAL VIOLET) -->
+    <section id="page-evolution" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Temporal Jurisprudence &amp; Statutory Shifts</span>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">Chronological Law &amp; Doctrine Evolution</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="renderEvolution('child-marriage')" class="px-3.5 py-2 rounded-xl mono-btn-primary text-xs font-bold cursor-pointer">Child Marriage (1929–2024)</button>
+          <button onclick="renderEvolution('privacy')" class="px-3.5 py-2 rounded-xl mono-btn-soft text-xs font-bold cursor-pointer">Right to Privacy (1954–2023)</button>
+          <button onclick="renderEvolution('arrest-bail')" class="px-3.5 py-2 rounded-xl mono-btn-soft text-xs font-bold cursor-pointer">Arrest &amp; Bail (1996–2024)</button>
+        </div>
+      </div>
+
+      <div id="evolution-summary-banner" class="glass-card rounded-2xl p-5 border-l-4" style="border-left-color: var(--s-dark);"></div>
+      <div id="evolution-nodes-list" class="space-y-4"></div>
+    </section>
+
+    <!-- PAGE 4: CHALLAN & NOTICE DECODER (CIVIC EMERALD) -->
+    <section id="page-challans" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Motor Vehicles Act &amp; Citizen Procedural Rights</span>
+            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">Traffic Challan &amp; Legal Notice Decoder</h2>
+          </div>
+          <input type="text" oninput="renderChallanCards(this.value)" placeholder="Filter section (e.g. 185, helmet, speed)..." class="px-4 py-2.5 rounded-xl bg-white border mono-border text-xs w-full md:w-72" />
+        </div>
+      </div>
+      <div id="challan-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PAGE 5: IPC <-> BNS CROSSWALK MATRIX (WARM AMBER) -->
+    <section id="page-crosswalk" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Effective 1 July 2024 • Criminal Law Transition</span>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">IPC ↔ BNS / CrPC ↔ BNSS Crosswalk</h2>
+        </div>
+        <input type="text" oninput="renderCrosswalkRows(this.value)" placeholder="Search IPC 420, BNS 318, Sedition..." class="px-4 py-2.5 rounded-xl bg-white border mono-border text-xs w-full md:w-72" />
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="mono-bg-mid mono-text-deep border-b mono-border">
+              <th class="p-4 font-bold">Offence / Legal Topic</th>
+              <th class="p-4 font-bold">Legacy Provision (IPC / CrPC)</th>
+              <th class="p-4 font-bold">New Provision (BNS / BNSS)</th>
+              <th class="p-4 font-bold">Key Substantive Shift</th>
+            </tr>
+          </thead>
+          <tbody id="crosswalk-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 6: BENCHES & CONSTITUTION CORPUS (TEAL CYAN) -->
+    <section id="page-corpus" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Judicial Benches &amp; Constitutional Provisions</span>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">Supreme Court Benches &amp; Constitution Library</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="renderCorpusView('judges')" class="px-4 py-2 rounded-xl mono-btn-primary text-xs font-bold cursor-pointer">Benches &amp; Judges</button>
+          <button onclick="renderCorpusView('articles')" class="px-4 py-2 rounded-xl mono-btn-soft text-xs font-bold cursor-pointer">Constitutional Articles</button>
+        </div>
+      </div>
+      <div id="corpus-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PAGE 7: FAQS & HOW IT WORKS (CYAN) -->
+    <section id="page-faq" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6">
+        <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Platform Guidance &amp; Legal Literacy</span>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">Frequently Asked Questions (FAQs)</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-sm mono-text-deep">1. Does NyaySetu replace a practicing advocate?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">No. NyaySetu provides structured legal information, statutory timelines, and verified judicial precedents to improve legal awareness and accelerate research. For individualized representation, consult an advocate or NALSA (Helpline 15100).</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-sm mono-text-deep">2. How does the Citizen vs. Lawyer toggle work?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Both divisions read the exact same authoritative legal brief. Citizen Mode highlights legal terms with plain-language hover tooltips and adds a "Practical Rights" box, while Lawyer Mode displays doctrinal metadata and citation export tools.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-sm mono-text-deep">3. Why does the platform track pre- and post-July 2024 laws?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Cases registered before 1 July 2024 continue under the IPC, CrPC, and Indian Evidence Act, while new offences are governed by BNS, BNSS, and BSA. Temporal versioning prevents citation errors.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <h3 class="font-bold text-sm mono-text-deep">4. How can I contest an unfair traffic e-Challan?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Open the <strong>Challan &amp; Notice Decoder</strong> section, verify whether your section is compoundable, check photographic proof on Parivahan, and request adjudication through the official e-Courts Virtual Court portal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: SYSTEM ARCHITECTURE & PROVENANCE (SLATE) -->
+    <section id="page-architecture" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6">
+        <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Technical Blueprint &amp; Provenance</span>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">System Architecture &amp; Data Pipeline</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Built on a decoupled entity-relationship model designed to scale from a curated MVP corpus to millions of Indian court records.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <h3 class="font-bold text-lg mono-text-deep"><i class="fa-solid fa-layer-group mr-2 mono-text-base"></i>Core Platform Layers</h3>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <li><strong>Dual-Division UI Engine:</strong> Seamless switching between Citizen Comprehension Mode (with inline legal glossaries) and Lawyer Doctrinal Mode.</li>
+            <li><strong>3D Precedent Constellation:</strong> WebGL spatial visualization linking Supreme Court rulings, statutory amendments, and constitutional provisions.</li>
+            <li><strong>Temporal Versioning Engine:</strong> Tracks effective date ranges across pre-July 2024 (IPC/CrPC/IEA) and post-July 2024 (BNS/BNSS/BSA) regimes.</li>
+            <li><strong>Research Pack Compiler:</strong> One-click citation aggregation and structured brief export for academic and litigation workflows.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <h3 class="font-bold text-lg mono-text-deep"><i class="fa-solid fa-database mr-2 mono-text-base"></i>Scalable Backend &amp; Provenance Stack</h3>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <li><strong>Frontend Layer:</strong> Responsive HTML5/Tailwind + Three.js WebGL 3D Constellation + Dual-Division State Engine.</li>
+            <li><strong>API &amp; Ingestion:</strong> Python + FastAPI microservices with SHA-256 document hashing for audit provenance.</li>
+            <li><strong>Temporal Database:</strong> PostgreSQL with <code class="font-mono-code">effective_from</code> / <code class="font-mono-code">effective_to</code> law versioning + <code class="font-mono-code">pgvector</code> semantic retrieval.</li>
+            <li><strong>Authoritative Sources:</strong> Supreme Court of India (<code>sci.gov.in</code>), India Code (<code>indiacode.nic.in</code>), NJDG, and NALSA.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: CONTACT & LEGAL AID DIRECTORY (ROSE) -->
+    <section id="page-contact" class="page-view space-y-6">
+      <div class="mono-cover-banner rounded-3xl p-6">
+        <span class="text-xs font-bold uppercase tracking-wider mono-text-base">Civic Support &amp; Institutional Inquiries</span>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold mono-text-deep mt-1">Contact &amp; Official Legal Aid Resources</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-lg mono-text-deep">Send a Research or Feedback Note</h3>
+          <div class="space-y-3">
+            <input id="contact-name" type="text" placeholder="Your Name (Citizen / Advocate / Student)" class="w-full px-4 py-2.5 rounded-xl border mono-border text-xs bg-white" />
+            <input id="contact-email" type="email" placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl border mono-border text-xs bg-white" />
+            <textarea id="contact-msg" rows="3" placeholder="Suggest a landmark case, challan section, or evolution chain..." class="w-full px-4 py-2.5 rounded-xl border mono-border text-xs bg-white"></textarea>
+            <button onclick="submitContactForm()" class="px-5 py-2.5 rounded-xl mono-btn-primary text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Message
+            </button>
+            <div id="contact-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 p-3 rounded-xl"></div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <h3 class="font-bold text-lg mono-text-deep">Official Free Legal Aid &amp; Portals</h3>
+          <div class="p-3.5 rounded-xl mono-bg-lightest border mono-border text-xs space-y-1">
+            <div class="font-bold mono-text-deep">National Legal Services Authority (NALSA)</div>
+            <p class="text-slate-600">Free legal representation &amp; Lok Adalat assistance for eligible citizens.</p>
+            <p class="font-bold mono-text-dark">Toll-Free Legal Aid Helpline: 15100 • nalsa.gov.in</p>
+          </div>
+          <div class="p-3.5 rounded-xl mono-bg-lightest border mono-border text-xs space-y-1">
+            <div class="font-bold mono-text-deep">National Cyber Crime Reporting Portal</div>
+            <p class="text-slate-600">Immediate reporting for Digital Arrest &amp; UPI/financial cyber frauds.</p>
+            <p class="font-bold mono-text-dark">Helpline: 1930 • cybercrime.gov.in</p>
+          </div>
+          <div class="p-3.5 rounded-xl mono-bg-lightest border mono-border text-xs space-y-1">
+            <div class="font-bold mono-text-deep">NyaySetu Academic Research Team</div>
+            <p class="text-slate-600">Email: research@nyaysetu-legal.in • New Delhi, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER WITH LEGAL DISCLAIMER -->
+  <footer class="bg-white/90 border-t mono-border mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <div>
+        <strong class="mono-text-deep">NyaySetu (Legal Helper v4.5)</strong> — Structured Legal Information &amp; Research Platform. <em>Not a substitute for professional legal advice.</em>
+      </div>
+      <div class="flex flex-wrap gap-4 font-semibold mono-text-dark">
+        <button onclick="selectDropdownSection('faq', 'FAQs & User Guide')" class="hover:underline cursor-pointer">FAQs</button>
+        <button onclick="selectDropdownSection('architecture', 'System Architecture')" class="hover:underline cursor-pointer">System Architecture</button>
+        <button onclick="selectDropdownSection('contact', 'Contact & Legal Aid')" class="hover:underline cursor-pointer">Contact &amp; NALSA (15100)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESEARCH PACK MODAL -->
+  <div id="workspace-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border mono-border space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-lg mono-text-deep"><i class="fa-solid fa-folder-open mr-2 mono-text-base"></i>Compiled Research Pack</h3>
+        <button onclick="closeWorkspaceModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="workspace-items-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button onclick="copyResearchPack()" class="px-4 py-2 rounded-xl mono-btn-primary text-xs font-bold cursor-pointer">
+          <i class="fa-solid fa-copy mr-1.5"></i> Copy Citation Brief
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    const PAGE_THEMES = {
+      home:         { lightest: '#EEF2FF', mid: '#E0E7FF', soft: '#C7D2FE', base: '#4F46E5', dark: '#3730A3', deep: '#1E1B4B', rgb: '79, 70, 229', hex: 0x4f46e5 },
+      briefs:       { lightest: '#EFF6FF', mid: '#DBEAFE', soft: '#BFDBFE', base: '#2563EB', dark: '#1D4ED8', deep: '#172554', rgb: '37, 99, 235', hex: 0x2563eb },
+      evolution:    { lightest: '#F5F3FF', mid: '#EDE9FE', soft: '#DDD6FE', base: '#7C3AED', dark: '#5B21B6', deep: '#2E1065', rgb: '124, 58, 237', hex: 0x7c3aed },
+      challans:     { lightest: '#ECFDF5', mid: '#D1FAE5', soft: '#A7F3D0', base: '#059669', dark: '#047857', deep: '#022C22', rgb: '5, 150, 105', hex: 0x059669 },
+      crosswalk:    { lightest: '#FFFBEB', mid: '#FEF3C7', soft: '#FDE68A', base: '#D97706', dark: '#B45309', deep: '#451A03', rgb: '217, 119, 6', hex: 0xd97706 },
+      corpus:       { lightest: '#F0FDFA', mid: '#CCFBF1', soft: '#99F6E4', base: '#0D9488', dark: '#0F766E', deep: '#042F2E', rgb: '13, 148, 136', hex: 0x0d9488 },
+      faq:          { lightest: '#ECFEFF', mid: '#CFFAFE', soft: '#A5F3FC', base: '#0891B2', dark: '#0E7490', deep: '#164E63', rgb: '8, 145, 178', hex: 0x0891b2 },
+      architecture: { lightest: '#F8FAFC', mid: '#F1F5F9', soft: '#CBD5E1', base: '#475569', dark: '#334155', deep: '#0F172A', rgb: '71, 85, 105', hex: 0x475569 },
+      contact:      { lightest: '#FFF1F2', mid: '#FFE4E6', soft: '#FECDD3', base: '#E11D48', dark: '#BE123C', deep: '#4C0519', rgb: '225, 29, 72', hex: 0xe11d48 }
+    };
+
+    const LEGAL_BRIEFS = [
+      {
+        id: 'child-marriage-2024',
+        category: 'trending',
+        citation: '2024 INSC 790 • Supreme Court of India',
+        title: 'Society for Enlightenment & Voluntary Action v. Union of India',
+        date: '18 October 2024',
+        bench: 'CJI D.Y. Chandrachud, J. J.B. Pardiwala, J. Manoj Misra',
+        provisions: ['PCMA 2006 (Secs 9, 10, 11, 13)', 'Article 21 (Right to Choice & Dignity)', 'BNS Sec 63 Exception 2'],
+        facts: 'A public interest petition highlighted ineffective enforcement of the Prohibition of Child Marriage Act, 2006 (PCMA) across states, particularly regarding child betrothals and lack of dedicated Child Marriage Prohibition Officers (CMPOs).',
+        issue: 'Whether personal laws can override statutory protections under PCMA, 2006, and what institutional guidelines are required to prevent child marriages.',
+        holding: 'The Court held that <span class="legal-term" data-meaning="The binding legal principle or reason behind a court decision.">ratio decidendi</span> of child protection prevails; PCMA is secular legislation that cannot be diluted by personal custom, and child betrothals violate a minor’s <span class="legal-term" data-meaning="Freedom to make fundamental personal decisions without coercion.">decisional autonomy</span> under Article 21.',
+        citizenAction: 'Citizens can report an impending child marriage confidentially to Childline (1098) or the District CMPO, who holds statutory power to seek an immediate injunction from a Judicial Magistrate.'
+      },
+      {
+        id: 'mv-challan-virtual-court',
+        category: 'challan',
+        citation: 'MV (Amendment) Act, 2019 • e-Courts Virtual Court Protocol',
+        title: 'Compounding & Adjudication of Electronic Traffic Challans',
+        date: 'In Force • Updated 2024–2026',
+        bench: 'Statutory Framework • Ministry of Road Transport & Virtual Traffic Courts',
+        provisions: ['MV Act Secs 183, 184, 185, 194D, 200', 'BNSS Sec 229 (Petty Offence Summons)'],
+        facts: 'Automated ANPR cameras and handheld e-Challan devices issue notices for over-speeding, helmetless riding, or red-light jumping, often raising questions about notice limitation and contesting rights.',
+        issue: 'How a vehicle owner may compound a traffic offence or contest an erroneous e-Challan without physical court harassment.',
+        holding: 'Under Section 200 MV Act, compoundable offences may be settled via <span class="legal-term" data-meaning="Paying a prescribed statutory fee to close a minor offence without a criminal trial.">compounding</span> on Parivahan or contested online before a Metropolitan Magistrate via <span class="legal-term" data-meaning="An online judicial platform managed by e-Courts to adjudicate traffic challans digitally.">Virtual Courts</span>.',
+        citizenAction: 'Never pay cash without a digital e-Challan receipt. Verify photographic evidence on echallan.parivahan.gov.in; if erroneous, click "Contest" to transfer the case to Virtual Court.'
+      },
+      {
+        id: 'digital-arrest-bns',
+        category: 'challan',
+        citation: 'BNS Sec 318 & BNSS Sec 35 • Cyber Fraud Jurisprudence',
+        title: 'Legal Position on "Digital Arrest" Scams & Police Summons',
+        date: '2024–2026 Enforcement Advisory',
+        bench: 'Supreme Court & MHA I4C Legal Framework',
+        provisions: ['BNS Sec 318(4) (Cheating)', 'BNS Sec 204 (Personating Public Servant)', 'BNSS Sec 35 (Notice of Appearance)'],
+        facts: 'Fraudsters impersonating CBI, ED, or Narcotics officers place victims under Skype/WhatsApp video surveillance claiming a "digital arrest" and demanding immediate fund transfers.',
+        issue: 'Whether Indian criminal procedure recognizes "digital arrest" or video-call custody by any law enforcement agency.',
+        holding: 'Indian law recognizes <strong>no concept of Digital Arrest</strong>. Under <span class="legal-term" data-meaning="Mandatory written notice issued by police before arresting for offences punishable up to 7 years.">BNSS Section 35</span>, police notices must follow formal written service, and no agency demands money to close an FIR.',
+        citizenAction: 'Disconnect immediately, do not transfer funds, preserve call logs/screenshots, and dial <strong>1930</strong> (National Cyber Crime Helpline) within the golden hour to freeze fraudulent bank accounts.'
+      },
+      {
+        id: 'demolition-due-process-2024',
+        category: 'trending',
+        citation: '2024 INSC 866 • In Re: Directions in the Matter of Demolition of Structures',
+        title: 'Pan-India Guidelines Against Arbitrary "Bulldozer" Demolitions',
+        date: '13 November 2024',
+        bench: 'J. B.R. Gavai, J. K.V. Viswanathan',
+        provisions: ['Article 21 (Right to Shelter)', 'Article 300A (Right to Property)', 'Article 142'],
+        facts: 'Petitions challenged executive authorities demolishing residential and commercial properties of individuals merely accused of criminal offences without prior notice or hearing.',
+        issue: 'Whether the executive can demolish property as a punitive measure against an accused person without following municipal due process.',
+        holding: 'The Executive cannot usurp judicial functions. Even a convict’s house cannot be demolished without <span class="legal-term" data-meaning="Fair, transparent legal procedure including prior written notice and opportunity to be heard.">due process of law</span>: minimum 15 days’ prior show-cause notice, personal hearing, reasoned order, and video recording are mandatory.',
+        citizenAction: 'Any demolition without a 15-day prior registered notice and reasoned speaking order is illegal and can be stayed immediately via a Writ Petition before the High Court.'
+      }
+    ];
+
+    const EVOLUTION_CHAINS = {
+      'child-marriage': {
+        title: 'Child Marriage & Age of Consent in India (1929 → 2024)',
+        currentStatus: 'Under PCMA 2006 (secular law overriding personal customs) read with Independent Thought (2017) and BNS Sec 63 Exception 2, minimum marriage age is 21 (men) and 18 (women), and sexual intercourse with a wife under 18 is criminalized without exception.',
+        nodes: [
+          { year: '1929', tag: 'STATUTE', title: 'Child Marriage Restraint Act, 1929 (Sarda Act)', desc: 'First secular restraint fixing minimum age at 14 for girls and 18 for boys (later raised to 18 and 21 in 1978), though marriages remained valid.' },
+          { year: '2006', tag: 'STATUTE', title: 'Prohibition of Child Marriage Act, 2006 (PCMA)', desc: 'Made child marriages voidable at the option of the contracting minor, introduced CMPOs, and enhanced punishment to 2 years rigorous imprisonment.' },
+          { year: '2017', tag: 'PRECEDENT • OVERRULES', title: 'Independent Thought v. Union of India (2017) 10 SCC 800', desc: 'Read down Exception 2 to Section 375 IPC so marital rape protection applies equally to girls aged 15–18.' },
+          { year: '2024', tag: 'CODIFIED • BNS & SC', title: 'BNS Sec 63 Exception 2 & 2024 INSC 790', desc: 'BNS permanently codified the 18-year threshold, and the Supreme Court issued binding nationwide enforcement directions for CMPOs.' }
+        ]
+      },
+      'privacy': {
+        title: 'Right to Privacy & Digital Data Protection (1954 → 2023)',
+        currentStatus: 'Privacy is a binding Fundamental Right under Article 21 (9-Judge Bench in Puttaswamy), subject to a 3-fold test of legality, necessity, and proportionality, operationalized for digital data by the DPDP Act, 2023.',
+        nodes: [
+          { year: '1954', tag: 'PRECEDENT', title: 'M.P. Sharma v. Satish Chandra (8-Judge Bench)', desc: 'Held that the Constitution did not contain an explicit American Fourth Amendment-style right to privacy.' },
+          { year: '1963', tag: 'PRECEDENT', title: 'Kharak Singh v. State of U.P.', desc: 'Struck down domiciliary night visits under Article 21, while majority opined privacy was not a guaranteed fundamental right.' },
+          { year: '2017', tag: 'OVERRULES • 9-JUDGE', title: 'Justice K.S. Puttaswamy (Retd.) v. Union of India', desc: 'Unanimously overruled M.P. Sharma and Kharak Singh; declared privacy intrinsic to life and liberty under Article 21.' },
+          { year: '2023', tag: 'STATUTE', title: 'Digital Personal Data Protection Act, 2023', desc: 'Established consent-based digital data governance, Data Fiduciary duties, and the Data Protection Board of India.' }
+        ]
+      },
+      'arrest-bail': {
+        title: 'Arrest Safeguards & Bail Jurisprudence (1996 → 2024)',
+        currentStatus: 'Bail is the rule and jail the exception—even under special statutes like PMLA/UAPA when prolonged incarceration occurs without trial (Manish Sisodia, 2024). Arrest requires strict compliance with BNSS Sec 35.',
+        nodes: [
+          { year: '1996', tag: 'PRECEDENT', title: 'D.K. Basu v. State of West Bengal', desc: 'Laid down 11 mandatory arrest and custodial transparency guidelines including arrest memos and relative notification.' },
+          { year: '2014', tag: 'PRECEDENT', title: 'Arnesh Kumar v. State of Bihar', desc: 'Prohibited automatic arrests for offences punishable under 7 years; mandated written reasons under Sec 41A CrPC.' },
+          { year: '2024', tag: 'STATUTE • BNSS', title: 'Bharatiya Nagarik Suraksha Sanhita, 2023 (Sec 35 & 479)', desc: 'Codified Arnesh Kumar notice rules in Sec 35 and expanded undertrial bail release rights under Sec 479.' },
+          { year: '2024', tag: 'PRECEDENT', title: 'Manish Sisodia v. Directorate of Enforcement (2024 INSC 595)', desc: 'Reaffirmed that Article 21 speedy trial rights override stringent statutory bail bars when trial completion is remote.' }
+        ]
+      }
+    };
+
+    const CHALLAN_LIST = [
+      { sec: 'Sec 185 MV Act', offence: 'Drunken Driving / Intoxication', fine: '₹10,000 &/or 6 months jail (1st offence)', compoundable: 'Non-Compoundable (Court Appearance)', right: 'Breathalyzer reading must exceed 30mg/100ml blood; medical test within 2 hours required.' },
+      { sec: 'Sec 194D MV Act', offence: 'Riding Two-Wheeler Without Helmet', fine: '₹1,000 + 3 months licence disqualification', compoundable: 'Compoundable Online (Parivahan)', right: 'Applies to both rider and pillion; Sikhs wearing turbans are statutorily exempt.' },
+      { sec: 'Sec 183 MV Act', offence: 'Over-Speeding (LMV)', fine: '₹1,000 – ₹2,000', compoundable: 'Compoundable Online / Virtual Court', right: 'Must be backed by calibrated speed-gun or ANPR timestamped photo proof.' },
+      { sec: 'Sec 196 MV Act', offence: 'Driving Without Valid Insurance', fine: '₹2,000 &/or 3 months jail (1st offence)', compoundable: 'Compoundable Online', right: 'Digital insurance certificate on DigiLocker or mParivahan is legally valid at par with physical copy.' }
+    ];
+
+    const CROSSWALK_LIST = [
+      { topic: 'Cheating & Dishonest Delivery', oldSec: 'Section 420 IPC', newSec: 'Section 318(4) BNS', shift: 'Consolidated cheating provisions; punishment up to 7 years + fine retained.' },
+      { topic: 'Sedition / Acts Endangering Sovereignty', oldSec: 'Section 124A IPC', newSec: 'Section 152 BNS', shift: 'Word "Sedition" removed; focuses on secession, armed rebellion, and subversive activities.' },
+      { topic: 'Mob Lynching (Hate Crime Murder)', oldSec: 'No separate section (Sec 302/149 IPC)', newSec: 'Section 103(2) BNS', shift: 'Newly introduced distinct offence when 5+ persons commit murder on grounds of race, caste, or community.' },
+      { topic: 'Zero FIR & Electronic FIR', oldSec: 'Section 154 CrPC (Judicial guidelines)', newSec: 'Section 173 BNSS', shift: 'Statutorily mandates registration of Zero FIR regardless of jurisdiction and allows e-FIR.' },
+      { topic: 'Snatching (Distinct from Theft)', oldSec: 'Covered under Sec 378/356 IPC', newSec: 'Section 304 BNS', shift: 'Recognized as a standalone offence with up to 3 years imprisonment.' }
+    ];
+
+    const CORPUS_DATA = {
+      judges: [
+        { title: 'Constitutional Bench (2024 INSC 790)', sub: 'CJI D.Y. Chandrachud, J. J.B. Pardiwala, J. Manoj Misra', detail: 'Delivered landmark ruling enforcing PCMA 2006 over personal laws and strengthening CMPO accountability.' },
+        { title: 'Division Bench (2024 INSC 866)', sub: 'J. B.R. Gavai, J. K.V. Viswanathan', detail: 'Issued pan-India Article 142 guidelines prohibiting punitive demolitions without 15-day prior notice.' },
+        { title: '9-Judge Constitution Bench (2017)', sub: 'CJI J.S. Khehar, J. D.Y. Chandrachud, J. S.K. Kaul & 6 others', detail: 'Unanimously affirmed Right to Privacy under Article 21 in K.S. Puttaswamy v. Union of India.' },
+        { title: 'Division Bench (2024 INSC 595)', sub: 'J. B.R. Gavai, J. K.V. Viswanathan', detail: 'Enforced speedy trial rights under Article 21 in Manish Sisodia v. Enforcement Directorate.' }
+      ],
+      articles: [
+        { title: 'Article 21 — Protection of Life & Personal Liberty', sub: 'Part III • Fundamental Rights', detail: 'Expanded via judicial interpretation to encompass Right to Privacy, Right to Shelter, Decisional Autonomy, and Speedy Trial.' },
+        { title: 'Article 19(1)(a) — Freedom of Speech & Expression', sub: 'Part III • Subject to Article 19(2)', detail: 'Directly intersects with the transition from IPC Section 124A (Sedition) to BNS Section 152.' },
+        { title: 'Article 39A — Equal Justice & Free Legal Aid', sub: 'Part IV • Directive Principles', detail: 'Constitutional foundation for the Legal Services Authorities Act, 1987 and NALSA (Helpline 15100).' },
+        { title: 'Article 142 — Enforcement of Decrees & Complete Justice', sub: 'Part V • Union Judiciary', detail: 'Invoked by the Supreme Court to issue binding nationwide guidelines where statutory gaps exist.' }
+      ]
+    };
+
+    let currentDivision = 'citizen';
+    let activeBriefId = 'child-marriage-2024';
+    let savedPack = [
+      'Society for Enlightenment & Voluntary Action v. UOI (2024 INSC 790)',
+      'BNS Section 63 Exception 2 & PCMA 2006 Temporal Mapping'
+    ];
+
+    function openLeftDrawer() {
+      document.getElementById('left-drawer').classList.remove('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+    }
+
+    function closeLeftDrawer() {
+      document.getElementById('left-drawer').classList.add('-translate-x-full');
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+    }
+
+    function toggleSectionsDropdown(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const menu = document.getElementById('sections-dropdown-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function selectDropdownSection(pageId, label) {
+      const menu = document.getElementById('sections-dropdown-menu');
+      if (menu) menu.classList.add('hidden');
+      const lbl = document.getElementById('active-section-label');
+      if (lbl && label) lbl.textContent = label;
+      navigatePage(pageId);
+    }
+
+    function applyPageTheme(pageId) {
+      const t = PAGE_THEMES[pageId] || PAGE_THEMES.home;
+      const r = document.documentElement;
+      r.style.setProperty('--t-lightest', t.lightest);
+      r.style.setProperty('--t-mid', t.mid);
+      r.style.setProperty('--t-soft', t.soft);
+      r.style.setProperty('--s-base', t.base);
+      r.style.setProperty('--s-dark', t.dark);
+      r.style.setProperty('--s-deep', t.deep);
+      r.style.setProperty('--s-rgb', t.rgb);
+      if (window.__update3DColor) window.__update3DColor(t.hex);
+    }
+
+    function navigatePage(pageId) {
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      applyPageTheme(pageId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setDivision(mode) {
+      currentDivision = mode;
+      document.body.classList.remove('citizen-mode', 'lawyer-mode');
+      document.body.classList.add(mode + '-mode');
+
+      const pillC = document.getElementById('pill-citizen');
+      const pillL = document.getElementById('pill-lawyer');
+      if (mode === 'citizen') {
+        pillC.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold mono-btn-primary cursor-pointer';
+        pillL.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer';
+      } else {
+        pillL.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold mono-btn-primary cursor-pointer';
+        pillC.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer';
+      }
+      renderBriefReader(activeBriefId);
+    }
+
+    function filterBriefs(cat) {
+      const list = document.getElementById('briefs-list');
+      if (!list) return;
+      const items = cat === 'all' ? LEGAL_BRIEFS : LEGAL_BRIEFS.filter(b => b.category === cat);
+      list.innerHTML = items.map(b => `
+        <div onclick="renderBriefReader('${b.id}')" class="glass-card rounded-2xl p-4 cursor-pointer transition-all ${b.id === activeBriefId ? 'ring-2 ring-blue-600' : 'hover:bg-white'}">
+          <div class="text-[10px] font-bold uppercase tracking-wider mono-text-base">${b.citation}</div>
+          <div class="font-bold text-sm text-slate-900 mt-1">${b.title}</div>
+          <div class="text-[11px] text-slate-500 mt-1.5">${b.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderBriefReader(id) {
+      activeBriefId = id;
+      filterBriefs('all');
+      const reader = document.getElementById('brief-reader');
+      if (!reader) return;
+      const b = LEGAL_BRIEFS.find(x => x.id === id) || LEGAL_BRIEFS[0];
+      reader.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg mono-bg-mid mono-text-deep text-xs font-bold">${b.citation}</span>
+              <h3 class="font-serif-editorial text-xl sm:text-2xl font-bold text-slate-900 mt-2">${b.title}</h3>
+              <p class="text-xs text-slate-500 mt-1"><strong>Bench / Authority:</strong> ${b.bench} • ${b.date}</p>
+            </div>
+            <button onclick="addToResearchPack('${b.title.replace(/'/g, "\\'")} (${b.citation})')" class="px-3.5 py-2 rounded-xl mono-btn-primary text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-plus mr-1"></i> Save to Pack
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${b.provisions.map(p => `<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono-code font-semibold">${p}</span>`).join('')}
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm leading-relaxed text-slate-700">
+            <div><strong class="mono-text-deep uppercase text-xs tracking-wider block">1. Material Facts &amp; Trigger</strong>${b.facts}</div>
+            <div><strong class="mono-text-deep uppercase text-xs tracking-wider block">2. Legal Issue Framed</strong>${b.issue}</div>
+            <div><strong class="mono-text-deep uppercase text-xs tracking-wider block">3. Holding &amp; Verdict (Ratio Decidendi)</strong>${b.holding}</div>
+          </div>
+
+          ${currentDivision === 'citizen' ? `
+            <div class="p-4 rounded-2xl mono-bg-lightest border mono-border space-y-1">
+              <div class="text-xs font-bold mono-text-deep"><i class="fa-solid fa-shield-halved mr-1.5 mono-text-base"></i>Citizen Practical Rights &amp; Next Step (Hover dotted legal terms above for meanings)</div>
+              <p class="text-xs text-slate-700 leading-relaxed">${b.citizenAction}</p>
+            </div>
+          ` : `
+            <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 text-xs font-mono-code space-y-1">
+              <div class="text-amber-400 font-bold">DOCTRINAL PROVENANCE METADATA (LAWYER VIEW)</div>
+              <div>Status: Good Law / Active Precedent • Primary Source: SCI / India Code Verified</div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderEvolution(key) {
+      const banner = document.getElementById('evolution-summary-banner');
+      const list = document.getElementById('evolution-nodes-list');
+      if (!banner || !list) return;
+      const data = EVOLUTION_CHAINS[key] || EVOLUTION_CHAINS['child-marriage'];
+      banner.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider mono-text-base">Where the Law Stands Today — ${data.title}</div>
+        <p class="text-xs sm:text-sm text-slate-800 font-medium mt-1.5 leading-relaxed">${data.currentStatus}</p>
+      `;
+      list.innerHTML = data.nodes.map(n => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row gap-4 items-start">
+          <div class="px-3.5 py-2 rounded-xl mono-btn-primary font-mono-code font-bold text-sm shrink-0">${n.year}</div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mono-bg-mid mono-text-deep">${n.tag}</span>
+            <h4 class="font-bold text-base text-slate-900">${n.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${n.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChallanCards(filter) {
+      const grid = document.getElementById('challan-cards-grid');
+      if (!grid) return;
+      const q = (filter || '').toLowerCase();
+      const items = CHALLAN_LIST.filter(c => c.sec.toLowerCase().includes(q) || c.offence.toLowerCase().includes(q));
+      grid.innerHTML = items.map(c => `
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg mono-btn-primary text-xs font-mono-code font-bold">${c.sec}</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full mono-bg-mid mono-text-deep">${c.compoundable}</span>
+          </div>
+          <h3 class="font-bold text-base text-slate-900">${c.offence}</h3>
+          <div class="text-xs text-slate-700"><strong>Statutory Penalty:</strong> ${c.fine}</div>
+          <div class="p-3 rounded-xl mono-bg-lightest border mono-border text-xs text-slate-700">
+            <strong>Citizen Right:</strong> ${c.right}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCrosswalkRows(filter) {
+      const tbody = document.getElementById('crosswalk-tbody');
+      if (!tbody) return;
+      const q = (filter || '').toLowerCase();
+      const rows = CROSSWALK_LIST.filter(r =>
+        r.topic.toLowerCase().includes(q) || r.oldSec.toLowerCase().includes(q) || r.newSec.toLowerCase().includes(q)
+      );
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-amber-50/40">
+          <td class="p-4 font-bold text-slate-900">${r.topic}</td>
+          <td class="p-4 font-mono-code text-slate-600">${r.oldSec}</td>
+          <td class="p-4 font-mono-code font-bold mono-text-dark">${r.newSec}</td>
+          <td class="p-4 text-slate-600">${r.shift}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCorpusView(type) {
+      const grid = document.getElementById('corpus-grid');
+      if (!grid) return;
+      const list = CORPUS_DATA[type] || CORPUS_DATA.judges;
+      grid.innerHTML = list.map(item => `
+        <div class="glass-card rounded-2xl p-5 space-y-1.5">
+          <div class="text-xs font-bold mono-text-base">${item.sub}</div>
+          <h3 class="font-bold text-base text-slate-900">${item.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleGlobalSearch(val) {
+      const drop = document.getElementById('search-dropdown');
+      const q = (val || '').trim().toLowerCase();
+      if (!q) {
+        drop.classList.add('hidden');
+        return;
+      }
+      const matches = [];
+      LEGAL_BRIEFS.forEach(b => {
+        if (b.title.toLowerCase().includes(q) || b.citation.toLowerCase().includes(q) || b.facts.toLowerCase().includes(q)) {
+          matches.push({ label: b.title, type: 'Legal Brief', action: () => { selectDropdownSection('briefs', 'Legal Briefs & Verdicts'); renderBriefReader(b.id); } });
+        }
+      });
+      CHALLAN_LIST.forEach(c => {
+        if (c.sec.toLowerCase().includes(q) || c.offence.toLowerCase().includes(q)) {
+          matches.push({ label: `${c.sec} — ${c.offence}`, type: 'Challan Decoder', action: () => { selectDropdownSection('challans', 'Challan & Notice Decoder'); } });
+        }
+      });
+      CROSSWALK_LIST.forEach(x => {
+        if (x.topic.toLowerCase().includes(q) || x.oldSec.toLowerCase().includes(q) || x.newSec.toLowerCase().includes(q)) {
+          matches.push({ label: `${x.oldSec} → ${x.newSec} (${x.topic})`, type: 'IPC ↔ BNS', action: () => { selectDropdownSection('crosswalk', 'IPC ↔ BNS Matrix'); } });
+        }
+      });
+
+      drop.classList.remove('hidden');
+      if (!matches.length) {
+        drop.innerHTML = `<div class="p-3 text-xs text-slate-500">No direct match for "${val}". Try "child marriage", "185", "420", or "bulldozer".</div>`;
+        return;
+      }
+      drop.innerHTML = matches.map((m, idx) => `
+        <button onclick="window.__searchActions[${idx}]()" class="w-full text-left p-3 hover:bg-slate-50 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-semibold text-slate-800">${m.label}</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded mono-bg-mid mono-text-deep shrink-0">${m.type}</span>
+        </button>
+      `).join('');
+      window.__searchActions = matches.map(m => () => {
+        drop.classList.add('hidden');
+        m.action();
+      });
+    }
+
+    function addToResearchPack(entry) {
+      if (!savedPack.includes(entry)) savedPack.push(entry);
+      document.getElementById('workspace-badge').textContent = savedPack.length;
+      openWorkspaceModal();
+    }
+
+    function openWorkspaceModal() {
+      document.getElementById('workspace-items-list').innerHTML = savedPack.map((item, i) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+          <span class="font-medium text-slate-800">${i + 1}. ${item}</span>
+        </div>
+      `).join('');
+      document.getElementById('workspace-modal').classList.remove('hidden');
+    }
+
+    function closeWorkspaceModal() {
+      document.getElementById('workspace-modal').classList.add('hidden');
+    }
+
+    function copyResearchPack() {
+      const text = 'NYAYSETU RESEARCH PACK\n' + savedPack.map((x, i) => `${i + 1}. ${x}`).join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      closeWorkspaceModal();
+    }
+
+    function openBriefFromGraph(id) {
+      selectDropdownSection('briefs', 'Legal Briefs & Verdicts');
+      renderBriefReader(id);
+    }
+
+    function submitContactForm() {
+      const fb = document.getElementById('contact-feedback');
+      fb.textContent = 'Thank you! Your legal research / feedback submission has been logged for curation review.';
+      fb.classList.remove('hidden');
+    }
+
+    function init3DConstellation() {
+      const canvas = document.getElementById('constellation-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+      const parent = canvas.parentElement;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, parent.clientWidth / parent.clientHeight, 0.1, 100);
+      camera.position.z = 7.5;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(parent.clientWidth, parent.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const light1 = new THREE.DirectionalLight(0xffffff, 1.1);
+      light1.position.set(5, 6, 7);
+      scene.add(light1);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+
+      const nodeSpecs = [
+        { pos: [0, 0.4, 0], r: 0.55, briefId: 'child-marriage-2024', type: 'LANDMARK • 2024 INSC 790', title: 'Society for Enlightenment & Voluntary Action v. UOI' },
+        { pos: [-2.1, 1.1, 0.6], r: 0.38, briefId: 'demolition-due-process-2024', type: 'DUE PROCESS • 2024 INSC 866', title: 'Pan-India Demolition Guidelines (Article 21 & 300A)' },
+        { pos: [2.1, 0.9, -0.5], r: 0.4, briefId: 'mv-challan-virtual-court', type: 'CITIZEN RIGHTS • MV ACT', title: 'Electronic Traffic Challans & Virtual Court Protocol' },
+        { pos: [-1.4, -1.2, -0.7], r: 0.36, briefId: 'digital-arrest-bns', type: 'CRIMINAL LAW • BNS/BNSS', title: 'Legal Position on "Digital Arrest" & BNSS Sec 35' },
+        { pos: [1.6, -1.1, 0.8], r: 0.35, briefId: 'child-marriage-2024', type: 'STATUTE • BNS SEC 63', title: 'PCMA 2006 & BNS Age-of-Consent Alignment' }
+      ];
+
+      const spheres = [];
+      const matPrimary = new THREE.MeshStandardMaterial({ color: 0x4f46e5, roughness: 0.25, metalness: 0.15 });
+      const matAccent = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.3, metalness: 0.1 });
+
+      nodeSpecs.forEach((n, idx) => {
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(n.r, 32, 32), idx === 0 ? matPrimary : matAccent);
+        mesh.position.set(...n.pos);
+        mesh.userData = n;
+        group.add(mesh);
+        spheres.push(mesh);
+
+        if (idx > 0) {
+          const pts = [new THREE.Vector3(...nodeSpecs[0].pos), new THREE.Vector3(...n.pos)];
+          const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+          const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.6 }));
+          group.add(line);
+        }
+      });
+
+      const ringGeo = new THREE.TorusGeometry(2.6, 0.015, 16, 100);
+      const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xc7d2fe }));
+      ring.rotation.x = Math.PI / 2.6;
+      group.add(ring);
+
+      window.__update3DColor = hex => {
+        matPrimary.color.setHex(hex);
+      };
+
+      let isDragging = false, prevX = 0, prevY = 0;
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      canvas.addEventListener('pointerdown', e => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      canvas.addEventListener('pointermove', e => {
+        if (isDragging) {
+          group.rotation.y += (e.clientX - prevX) * 0.008;
+          group.rotation.x += (e.clientY - prevY) * 0.008;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        }
+      });
+
+      canvas.addEventListener('click', e => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(spheres);
+        if (hits.length > 0) {
+          const info = hits[0].object.userData;
+          document.getElementById('node-card-type').textContent = info.type;
+          document.getElementById('node-card-title').textContent = info.title;
+          document.getElementById('node-card-btn').onclick = () => openBriefFromGraph(info.briefId);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!parent.clientWidth || !parent.clientHeight) return;
+        camera.aspect = parent.clientWidth / parent.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(parent.clientWidth, parent.clientHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isDragging) group.rotation.y += 0.003;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function bootNyaySetuApp() {
+      if (window.__nyaySetuBooted) return;
+      window.__nyaySetuBooted = true;
+
+      try { applyPageTheme('home'); } catch (e) { console.error(e); }
+      try { navigatePage('home'); } catch (e) { console.error(e); }
+      try { renderBriefReader(activeBriefId); } catch (e) { console.error(e); }
+      try { renderEvolution('child-marriage'); } catch (e) { console.error(e); }
+      try { renderChallanCards(''); } catch (e) { console.error(e); }
+      try { renderCrosswalkRows(''); } catch (e) { console.error(e); }
+      try { renderCorpusView('judges'); } catch (e) { console.error(e); }
+      try { init3DConstellation(); } catch (e) { console.error('3D Fallback:', e); }
+
+      document.addEventListener('click', e => {
+        const gSearch = document.getElementById('global-search');
+        const sDrop = document.getElementById('search-dropdown');
+        if (sDrop && gSearch && !gSearch.contains(e.target) && !sDrop.contains(e.target)) {
+          sDrop.classList.add('hidden');
+        }
+        const secBtn = document.getElementById('sections-dropdown-btn');
+        const secMenu = document.getElementById('sections-dropdown-menu');
+        if (secMenu && secBtn && !secBtn.contains(e.target) && !secMenu.contains(e.target)) {
+          secMenu.classList.add('hidden');
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootNyaySetuApp);
+    } else {
+      bootNyaySetuApp();
+    }
+    window.addEventListener('load', bootNyaySetuApp);
+  </script>
+</body>
+</html>
